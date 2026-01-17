@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP Authentication</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1>Sign In</h1>
+        <p>Enter your email to receive a one-time password</p>
+      </div>
+
+      <form id="emailForm" class="form-section" onsubmit="return false;">
+        <div class="form-group">
+          <label for="emailInput">Email Address</label>
+          <input
+            type="email"
+            id="emailInput"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <button
+          id="sendOtpBtn"
+          type="button"
+          class="btn btn-primary"
+          onclick="sendOTP()"
+        >
+          Send OTP Code
+        </button>
+      </form>
+
+      <form id="otpForm" class="form-section hidden" onsubmit="return false;">
+        <div class="otp-info">
+          <span>Code sent to</span>
+          <strong id="maskedEmail"></strong>
+        </div>
+        <div class="form-group">
+          <label for="otpInput">Verification Code</label>
+          <input
+            type="text"
+            id="otpInput"
+            placeholder="000000"
+            maxlength="6"
+            autocomplete="one-time-code"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            required
+          />
+        </div>
+        <button
+          id="verifyOtpBtn"
+          type="button"
+          class="btn btn-primary"
+          onclick="verifyOTP()"
+        >
+          Verify Code
+        </button>
+        <div class="btn-group">
+          <button type="button" class="btn btn-text" onclick="resendOTP()">
+            Resend Code
+          </button>
+          <span class="divider">•</span>
+          <button type="button" class="btn btn-text" onclick="changeEmail()">
+            Change Email
+          </button>
+        </div>
+      </form>
+      <div id="statusBox" class="status-box" role="alert"></div>
+    </div>
+  </body>
+</html>
